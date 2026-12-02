@@ -1,0 +1,10 @@
+# Move the TCP to a pose (base_link frame).
+geometry_msgs/Pose target
+bool cartesian                  # true: straight-line TCP path, false: joint-space quintic
+float32 speed_scale             # 0 < s <= 1 (0 -> 1.0)
+---
+bool success
+string message
+float64[] joint_solution
+---
+float32 progress

@@ -1,0 +1,18 @@
+# Pick a box from the shelf and place it on the drop tray.
+# Goal
+bool use_detection              # true: use the camera detection (/arm6/detected_box)
+geometry_msgs/Point pick_position   # box centre (base_link), used when use_detection == false
+bool use_default_place          # true: place on the drop tray
+geometry_msgs/Point place_position  # box centre at drop (base_link), used when use_default_place == false
+float32 speed_scale             # 0 < s <= 1 (0 -> 1.0)
+---
+# Result
+bool success
+string message
+float32 planning_time
+float32 execution_time
+geometry_msgs/Point picked_from
+---
+# Feedback
+string stage
+float32 progress                # 0..1 over the whole task

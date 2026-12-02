@@ -1,0 +1,7 @@
+# Windows side (webcam gestures + standalone demo). Python 3.11 or 3.12 recommended.
+numpy>=1.24
+pyyaml>=6.0
+opencv-python>=4.8
+mediapipe>=0.10.14
+matplotlib>=3.7
+pillow>=10.0

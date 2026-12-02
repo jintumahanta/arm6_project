@@ -1,0 +1,67 @@
+# =============================================================================
+#  arm6 — SINGLE SOURCE OF TRUTH for the 6-DOF arm
+#  Everything (URDF, FK/IK, dynamics, torque sizing, plots) is generated from
+#  this file. Change a number here, run tools/regenerate_all.py, done.
+#
+#  STATUS: dimensions ESTIMATED from the SolidWorks render (scale anchor:
+#  upper arm J2->J3 = 220 mm). Replace with the exact STEP values when ready.
+#  Units: metres, kilograms, degrees (converted to radians in code).
+# =============================================================================
+
+meta:
+  name: arm6
+  dimension_source: "estimated_from_render"   # change to "step_files" after update
+
+# --- Kinematic dimensions ---------------------------------------------------
+# Zero pose: upper arm vertical, forearm horizontal pointing +X, tool along +X.
+#   J1  yaw   about Z   (base turntable)
+#   J2  pitch about Y   (shoulder)       +q leans the arm forward
+#   J3  pitch about Y   (elbow)          +q tilts the forearm down
+#   J4  roll  about X   (forearm roll)
+#   J5  pitch about Y   (wrist pitch)
+#   J6  roll  about X   (tool roll)
+# J4/J5/J6 axes intersect at the wrist centre -> spherical wrist -> closed-form IK.
+kinematics:
+  j1_height: 0.075   # floor (base_link origin) -> J1 turntable plane
+  d1: 0.155          # floor -> J2 shoulder axis
+  a1: 0.030          # forward offset of J2 axis from J1 axis
+  a2: 0.220          # J2 -> J3 (upper arm length)
+  a3: 0.035          # forearm axis height above J3 (elbow offset)
+  j4_offset: 0.050   # J3 -> J4 along the forearm (does not affect IK)
+  d4: 0.200          # J3 -> wrist centre along the forearm
+  j6_offset: 0.030   # wrist centre -> J6 flange (does not affect IK)
+  d6: 0.120          # wrist centre -> TCP (between finger pads)
+
+# --- Joint limits -------------------------------------------------------------
+joints:
+  names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+  lower_deg:   [-170,  -90, -170, -180, -120, -180]
+  upper_deg:   [ 170,  110,   80,  180,  120,  180]
+  vmax_deg_s:  [  90,   90,  120,  180,  180,  240]
+  amax_deg_s2: [ 180,  180,  240,  360,  360,  480]
+
+# --- Gripper (parallel jaw, two mimic prismatic fingers) ---------------------
+gripper:
+  finger_travel: 0.040     # per finger, 0 = closed, 0.040 = fully open (80 mm jaw)
+  finger_length: 0.045
+  vmax: 0.05               # m/s per finger
+
+# --- Mass properties (ESTIMATES: aluminium links + NEMA17/servo class motors) -
+# com: centre of mass in the link's joint frame (metres)
+# shape: used for inertia (solid cylinder along 'axis', or box)
+links:
+  link_1:   {mass: 0.90, com: [0.015, 0.0, 0.040],  shape: cylinder, axis: z, radius: 0.060, length: 0.080}
+  link_2:   {mass: 0.55, com: [0.0,   0.0, 0.110],  shape: cylinder, axis: z, radius: 0.028, length: 0.220}
+  link_3:   {mass: 0.45, com: [-0.020, 0.0, 0.035], shape: box, size: [0.100, 0.075, 0.075]}
+  link_4:   {mass: 0.30, com: [0.075, 0.0, 0.0],    shape: cylinder, axis: x, radius: 0.020, length: 0.150}
+  link_5:   {mass: 0.20, com: [0.010, 0.0, 0.0],    shape: cylinder, axis: y, radius: 0.028, length: 0.060}
+  link_6:   {mass: 0.25, com: [0.045, 0.0, 0.0],    shape: box, size: [0.080, 0.060, 0.040]}
+
+payload:
+  mass: 0.50               # design payload (box), kg
+  com_from_tcp: [0.0, 0.0, 0.0]
+
+# --- Motor sizing policy ------------------------------------------------------
+sizing:
+  safety_factor: 2.0       # applied on top of worst-case (static + dynamic) torque
+  gravity: 9.81

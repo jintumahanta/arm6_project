@@ -1,0 +1,13 @@
+# ROS 2 build artefacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# MediaPipe model (downloaded on first run)
+windows/models/
+# local recordings
+*.mp4

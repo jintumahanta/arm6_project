@@ -1,0 +1,329 @@
+{
+  "design": {
+    "dimension_source": "estimated_from_render",
+    "dims_mm": {
+      "d1": 155.0,
+      "a1": 30.0,
+      "a2": 220.0,
+      "a3": 35.0,
+      "d4": 200.0,
+      "d6": 120.0
+    },
+    "max_wrist_reach_from_J2_mm": 423.0,
+    "max_tcp_reach_from_J2_mm": 543.0,
+    "joint_limits_deg": [
+      [
+        "joint_1",
+        -170,
+        170,
+        90
+      ],
+      [
+        "joint_2",
+        -90,
+        110,
+        90
+      ],
+      [
+        "joint_3",
+        -170,
+        80,
+        120
+      ],
+      [
+        "joint_4",
+        -180,
+        180,
+        180
+      ],
+      [
+        "joint_5",
+        -120,
+        120,
+        180
+      ],
+      [
+        "joint_6",
+        -180,
+        180,
+        240
+      ]
+    ],
+    "total_moving_mass_kg": 2.65
+  },
+  "workspace": {
+    "samples": 60000,
+    "collision_free_fraction": 0.8304833333333334,
+    "max_radial_reach_m": 0.5722686325524795,
+    "z_range_m": [
+      0.029012802931957633,
+      0.6976691473645876
+    ],
+    "horizontal_approach_max_x_at_shelf_levels_m": {
+      "lower_shelf": 0.5700000000000001,
+      "upper_shelf": 0.52
+    },
+    "shelf_depth_reachable_lower_level_m": 0.17000000000000004
+  },
+  "ik": {
+    "poses": 20000,
+    "closed_form_position_error_max_m": 7.087189354717363e-16,
+    "closed_form_orientation_error_max_rad": 1.583885703735583e-13,
+    "mean_solutions_within_limits": 4.584,
+    "original_configuration_recovered_pct": 100.0,
+    "time_all_branches_us": 111.21502510000028,
+    "time_best_solution_us": 128.44184170000972,
+    "numerical_dls_success_pct": 90.6,
+    "numerical_dls_time_us": 7408.093916008511,
+    "speedup_vs_numerical": 57.676640399714465
+  },
+  "torque": {
+    "quick_check_0p5kg_at_0p3m_Nm": 1.4715,
+    "stretched_horizontal_tcp_radius_from_J2_m": 0.541243061101154,
+    "stretched_J2_gravity_Nm": {
+      "links_only": 4.599962626218108,
+      "links_plus_payload": 7.254759840919268,
+      "links_payload_motors": 10.321816256659636,
+      "payload_share_pct": 25.720252605623408
+    },
+    "iterations": [
+      {
+        "iteration": 0,
+        "J2_required_Nm": 15.277017701265098,
+        "J3_required_Nm": 6.74124974660511,
+        "moving_motor_mass_kg": 1.5100000000000002
+      },
+      {
+        "iteration": 1,
+        "J2_required_Nm": 21.02239059275439,
+        "J3_required_Nm": 6.54647426519786,
+        "moving_motor_mass_kg": 1.5100000000000002
+      }
+    ],
+    "joints": [
+      {
+        "joint": "joint_1",
+        "static_max_Nm": 0.0,
+        "pickplace_peak_Nm": 0.3924441808137142,
+        "aggressive_peak_Nm": 0.8308273969417217,
+        "required_with_SF_Nm": 1.6616547938834434,
+        "required_speed_deg_s": 90.0,
+        "actuator": "Hobby/smart serial servo, 20-35 kg cm class (geared)",
+        "ratio": 1,
+        "output_torque": 2.0,
+        "output_speed_deg_s": 300.0,
+        "mass": 0.07,
+        "torque_margin": 1.2036194324850182,
+        "speed_limited": false,
+        "speed_note": "300\u00b0/s"
+      },
+      {
+        "joint": "joint_2",
+        "static_max_Nm": 10.433769890482413,
+        "pickplace_peak_Nm": 8.86305408936763,
+        "aggressive_peak_Nm": 10.511195296377196,
+        "required_with_SF_Nm": 21.02239059275439,
+        "required_speed_deg_s": 90.0,
+        "actuator": "NEMA23 stepper (1.26 N m hold, ~50% usable) + planetary",
+        "ratio": 50,
+        "output_torque": 23.625,
+        "output_speed_deg_s": 59.99999999999999,
+        "mass": 1.3,
+        "torque_margin": 1.1238017815225367,
+        "speed_limited": true,
+        "speed_note": "**60\u00b0/s (below the 90\u00b0/s spec)**"
+      },
+      {
+        "joint": "joint_3",
+        "static_max_Nm": 2.9539333044470677,
+        "pickplace_peak_Nm": 2.908757076613177,
+        "aggressive_peak_Nm": 3.27323713259893,
+        "required_with_SF_Nm": 6.54647426519786,
+        "required_speed_deg_s": 119.99999999999999,
+        "actuator": "NEMA23 stepper (1.26 N m hold, ~50% usable) + planetary",
+        "ratio": 15,
+        "output_torque": 7.0874999999999995,
+        "output_speed_deg_s": 200.00000000000003,
+        "mass": 1.3,
+        "torque_margin": 1.0826438343580334,
+        "speed_limited": false,
+        "speed_note": "200\u00b0/s"
+      },
+      {
+        "joint": "joint_4",
+        "static_max_Nm": 0.8042802157470362,
+        "pickplace_peak_Nm": 0.08623170764778405,
+        "aggressive_peak_Nm": 0.7438349925158723,
+        "required_with_SF_Nm": 1.6085604314940725,
+        "required_speed_deg_s": 180.0,
+        "actuator": "Hobby/smart serial servo, 20-35 kg cm class (geared)",
+        "ratio": 1,
+        "output_torque": 2.0,
+        "output_speed_deg_s": 300.0,
+        "mass": 0.07,
+        "torque_margin": 1.243347754204266,
+        "speed_limited": false,
+        "speed_note": "300\u00b0/s"
+      },
+      {
+        "joint": "joint_5",
+        "static_max_Nm": 0.8058732822353116,
+        "pickplace_peak_Nm": 0.8502560133485443,
+        "aggressive_peak_Nm": 0.8627989553344148,
+        "required_with_SF_Nm": 1.7255979106688295,
+        "required_speed_deg_s": 180.0,
+        "actuator": "Hobby/smart serial servo, 20-35 kg cm class (geared)",
+        "ratio": 1,
+        "output_torque": 2.0,
+        "output_speed_deg_s": 300.0,
+        "mass": 0.07,
+        "torque_margin": 1.1590185567765403,
+        "speed_limited": false,
+        "speed_note": "300\u00b0/s"
+      },
+      {
+        "joint": "joint_6",
+        "static_max_Nm": 5.551115123125783e-17,
+        "pickplace_peak_Nm": 0.00010039597631204,
+        "aggressive_peak_Nm": 0.0015353949100310599,
+        "required_with_SF_Nm": 0.0030707898200621198,
+        "required_speed_deg_s": 239.99999999999997,
+        "actuator": "Hobby/smart serial servo, 20-35 kg cm class (geared)",
+        "ratio": 1,
+        "output_torque": 2.0,
+        "output_speed_deg_s": 300.0,
+        "mass": 0.07,
+        "torque_margin": 651.298238301292,
+        "speed_limited": false,
+        "speed_note": "300\u00b0/s"
+      }
+    ],
+    "counterbalance_J2": {
+      "required_with_SF_Nm": 6.8146452014082985,
+      "actuator": "NEMA23 stepper (1.26 N m hold, ~50% usable) + planetary",
+      "ratio": 15,
+      "output_torque": 7.0874999999999995,
+      "output_speed_deg_s": 200.00000000000003,
+      "mass": 1.3,
+      "torque_margin": 1.0400394724196813,
+      "speed_limited": false
+    },
+    "moving_motor_mass_kg": 1.5100000000000002,
+    "safety_factor": 2.0,
+    "quick_check_underestimate_factor": 7.014486073163191,
+    "motor_mass_increase_J2_pct": 37.60794812074817
+  },
+  "trajectory": {
+    "pos_ok": true,
+    "vel_util": 0.9989719619709277,
+    "acc_util": 0.9945177352318981,
+    "vel_ok": true,
+    "duration_s": 19.3,
+    "stages": [
+      [
+        0.0,
+        "move_to_pregrasp"
+      ],
+      [
+        1.55,
+        "approach"
+      ],
+      [
+        4.6,
+        "grasp"
+      ],
+      [
+        5.06,
+        "lift"
+      ],
+      [
+        6.47,
+        "retreat"
+      ],
+      [
+        9.99,
+        "transit"
+      ],
+      [
+        12.16,
+        "lower"
+      ],
+      [
+        15.16,
+        "release"
+      ],
+      [
+        15.620000000000001,
+        "depart"
+      ],
+      [
+        17.500000000000004,
+        "return_home"
+      ]
+    ],
+    "tcp_path_length_m": 1.7165424731823826,
+    "max_joint_jerk_rad_s3": 20.678329027609703
+  },
+  "vision": {
+    "scenes": 150,
+    "detected_pct": 100.0,
+    "mean_error_mm": 2.026661735353234,
+    "p95_error_mm": 5.784163476648014,
+    "max_error_mm": 7.088121726818475,
+    "mean_abs_axis_error_mm": [
+      1.79,
+      0.76,
+      0.0
+    ],
+    "detect_time_ms": 1.5165232866790272
+  },
+  "pick": {
+    "trials": 60,
+    "success": 34,
+    "success_pct": 56.666666666666664,
+    "rejected_out_of_reach": 26,
+    "failed_other": 0,
+    "success_of_attempted_pct": 100.0,
+    "cycle_time_s_mean": 19.963529411764704,
+    "cycle_time_s_range": [
+      17.7,
+      23.31
+    ],
+    "planning_time_s_mean": 1.3127753404117304,
+    "failures": [
+      "box at [0.595, -0.047, 0.13] is outside the arm's straight-approach reach envelope; base must move 2 cm closer",
+      "box at [0.594, -0.12, 0.13] is outside the arm's straight-approach reach envelope; base must move 15 cm closer",
+      "box at [0.614, -0.036, 0.13] is outside the arm's straight-approach reach envelope; base must move 4 cm closer",
+      "box at [0.618, -0.097, 0.13] is outside the arm's straight-approach reach envelope; base must move 5 cm closer",
+      "box at [0.56, 0.147, 0.13] is outside the arm's straight-approach reach envelope; base must move 1 cm closer",
+      "box at [0.539, -0.202, 0.13] is outside the arm's straight-approach reach envelope; base must move 1 cm closer",
+      "box at [0.583, -0.024, 0.13] is outside the arm's straight-approach reach envelope; base must move 1 cm closer",
+      "box at [0.568, -0.225, 0.13] is outside the arm's straight-approach reach envelope; base must move 5 cm closer",
+      "box at [0.612, 0.241, 0.13] is outside the arm's straight-approach reach envelope; base must move 10 cm closer",
+      "box at [0.614, 0.131, 0.13] is outside the arm's straight-approach reach envelope; base must move 6 cm closer",
+      "box at [0.599, -0.029, 0.13] is outside the arm's straight-approach reach envelope; base must move 2 cm closer",
+      "box at [0.588, 0.263, 0.13] is outside the arm's straight-approach reach envelope; base must move 9 cm closer",
+      "box at [0.582, -0.173, 0.13] is outside the arm's straight-approach reach envelope; base must move 4 cm closer",
+      "box at [0.597, -0.071, 0.13] is outside the arm's straight-approach reach envelope; base must move 3 cm closer",
+      "box at [0.594, -0.133, 0.13] is outside the arm's straight-approach reach envelope; base must move 4 cm closer",
+      "box at [0.594, -0.226, 0.13] is outside the arm's straight-approach reach envelope; base must move 8 cm closer",
+      "box at [0.531, 0.272, 0.13] is outside the arm's straight-approach reach envelope; base must move 4 cm closer",
+      "box at [0.578, 0.223, 0.13] is outside the arm's straight-approach reach envelope; base must move 6 cm closer",
+      "box at [0.597, -0.214, 0.13] is outside the arm's straight-approach reach envelope; base must move 14 cm closer",
+      "box at [0.624, -0.201, 0.13] is outside the arm's straight-approach reach envelope; base must move 18 cm closer",
+      "box at [0.612, -0.108, 0.13] is outside the arm's straight-approach reach envelope; base must move 16 cm closer",
+      "box at [0.523, 0.24, 0.13] is outside the arm's straight-approach reach envelope; base must move 1 cm closer",
+      "box at [0.567, 0.215, 0.13] is outside the arm's straight-approach reach envelope; base must move 4 cm closer",
+      "box at [0.56, 0.18, 0.13] is outside the arm's straight-approach reach envelope; base must move 2 cm closer",
+      "box at [0.525, -0.227, 0.13] is outside the arm's straight-approach reach envelope; base must move 1 cm closer",
+      "box at [0.569, -0.204, 0.13] is outside the arm's straight-approach reach envelope; base must move 4 cm closer"
+    ]
+  },
+  "gesture": {
+    "jitter_raw_mm": 3.5896494121159623,
+    "jitter_one_euro_mm": 1.454512005363447,
+    "jitter_ema_mm": 1.3093339308935175,
+    "lag_90pct_one_euro_ms": 166.66666666666652,
+    "lag_90pct_ema_ms": 466.6666666666668
+  }
+}
